@@ -1,0 +1,59 @@
+import numpy as np
+import math  
+np.set_printoptions(suppress=True)
+
+# angles in radians
+theta_1 = math.pi/2
+theta_2 = -math.pi/4
+theta_3 = 0
+theta_4 = math.pi/4
+
+rot_z_theta_1 = np.array([[math.cos(theta_1), -math.sin(theta_1), 0],
+                          [math.sin(theta_1),  math.cos(theta_1), 0],
+                          [0,                  0,                 1]])
+
+rot_y_theta_2 = np.array([[math.cos(theta_2), 0, math.sin(theta_2)],
+                          [0,                 1, 0],
+                          [-math.sin(theta_2),0, math.cos(theta_2)]])
+rot_y_theta_3 = np.array([[math.cos(theta_3), 0, math.sin(theta_3)],
+                          [0,                 1, 0],
+                          [-math.sin(theta_3),0, math.cos(theta_3)]])   
+rot_y_theta_4 = np.array([[math.cos(theta_4), 0, math.sin(theta_4)],
+                          [0,                 1, 0],
+                          [-math.sin(theta_4),0, math.cos(theta_4)]])
+eye = np.eye(3)
+
+
+# tool frame w.r.t the base frame
+
+rot_0_5 = rot_z_theta_1@rot_y_theta_2@rot_y_theta_3@rot_y_theta_4@eye
+print(rot_0_5)
+
+
+# print the final rotation matrix
+
+import matplotlib.pyplot as plt
+
+# Create vectors for the coordinate frame
+# Do you remember that the columns of the rotation matrix are the coordinate axes of the {b} frame in {s} frame?
+origin = np.zeros(3)
+x_axis = rot_0_5[:, 0]
+y_axis = rot_0_5[:, 1]
+z_axis = rot_0_5[:, 2]
+
+# Visualize the coordinate frame
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+ax.quiver(*origin, *x_axis, color='r', label='X-axis')
+ax.quiver(*origin, *y_axis, color='g', label='Y-axis')
+ax.quiver(*origin, *z_axis, color='b', label='Z-axis')
+
+ax.set_xlim(-1, 1)
+ax.set_ylim(-1, 1)
+ax.set_zlim(-1, 1)
+ax.set_xlabel('X')
+ax.set_ylabel('Y')
+ax.set_zlabel('Z')
+ax.legend()
+
+plt.show()
